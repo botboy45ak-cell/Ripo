@@ -238,20 +238,20 @@ TOOL_FAQS = {
 }
 
 NAV = '''<header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="../../index.html" aria-label="HandyKit home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M9 9.5h14.5l5 5V27a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11.5a2 2 0 0 1 2-2Z"/><path d="M23.5 9.5v5h5M12 19h11M12 23h8"/></svg></span><span>HandyKit<small>Everyday file tools</small></span></a>
+<a class="brand" href="../../index.html" aria-label="HandyKit home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M10 7h11l6.5 6.5V27a2.5 2.5 0 0 1-2.5 2.5H10A2.5 2.5 0 0 1 7.5 27V9.5A2.5 2.5 0 0 1 10 7Z"/><path d="M21 7v6.5h6.5"/><path d="m12.5 19 3 3 5.5-6"/><path d="m27 18.5 1.4 3.1 3.1 1.4-3.1 1.4L27 27.5l-1.4-3.1-3.1-1.4 3.1-1.4Z" stroke="#f4c68b"/></svg></span><span>HandyKit<small>Everyday file tools</small></span></a>
 <nav class="main-nav" aria-label="Main navigation"><a href="../../tools/images/">Images</a><a href="../../tools/pdf/">PDFs</a><a href="../../tools/quick/">Quick tools</a></nav><a class="header-cta" href="../../tools/">All tools <span>↗</span></a></div></header>'''
 
 
 def site_header(depth):
     pre = '../' * depth
     return f'''<header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="{pre}index.html" aria-label="HandyKit home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M9 9.5h14.5l5 5V27a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11.5a2 2 0 0 1 2-2Z"/><path d="M23.5 9.5v5h5M12 19h11M12 23h8"/></svg></span><span>HandyKit<small>Everyday file tools</small></span></a>
+<a class="brand" href="{pre}index.html" aria-label="HandyKit home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M10 7h11l6.5 6.5V27a2.5 2.5 0 0 1-2.5 2.5H10A2.5 2.5 0 0 1 7.5 27V9.5A2.5 2.5 0 0 1 10 7Z"/><path d="M21 7v6.5h6.5"/><path d="m12.5 19 3 3 5.5-6"/><path d="m27 18.5 1.4 3.1 3.1 1.4-3.1 1.4L27 27.5l-1.4-3.1-3.1-1.4 3.1-1.4Z" stroke="#f4c68b"/></svg></span><span>HandyKit<small>Everyday file tools</small></span></a>
 <nav class="main-nav" aria-label="Main navigation"><a href="{pre}tools/images/">Images</a><a href="{pre}tools/pdf/">PDFs</a><a href="{pre}tools/quick/">Quick tools</a></nav><a class="header-cta" href="{pre}tools/">All tools <span>↗</span></a></div></header>'''
 
 
 def footer(depth):
     pre = '../' * depth
-    return f'''<footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="{pre}index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M9 9.5h14.5l5 5V27a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11.5a2 2 0 0 1 2-2Z"/><path d="M23.5 9.5v5h5M12 19h11M12 23h8"/></svg></span><span>HandyKit<small>Useful, not fussy</small></span></a><p>Independent browser tools. No account required. Not affiliated with government portals.</p><div class="footer-links"><a href="{pre}tools/">All tools</a><a href="{pre}README.md">About privacy & limits</a><a href="{pre}THIRD-PARTY-NOTICES.txt">Third-party notices</a></div><small>© 2026 HandyKit · Free browser tools</small></div></footer>'''
+    return f'''<footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="{pre}index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M10 7h11l6.5 6.5V27a2.5 2.5 0 0 1-2.5 2.5H10A2.5 2.5 0 0 1 7.5 27V9.5A2.5 2.5 0 0 1 10 7Z"/><path d="M21 7v6.5h6.5"/><path d="m12.5 19 3 3 5.5-6"/><path d="m27 18.5 1.4 3.1 3.1 1.4-3.1 1.4L27 27.5l-1.4-3.1-3.1-1.4 3.1-1.4Z" stroke="#f4c68b"/></svg></span><span>HandyKit<small>Useful, not fussy</small></span></a><p>Independent browser tools. No account required. Not affiliated with government portals.</p><div class="footer-links"><a href="{pre}tools/">All tools</a><a href="{pre}README.md">About privacy & limits</a><a href="{pre}THIRD-PARTY-NOTICES.txt">Third-party notices</a></div><small>© 2026 HandyKit · Free browser tools</small></div></footer>'''
 
 
 def card(tool, pre='../../'):
@@ -303,8 +303,41 @@ def write_page(path, title, description, body, depth, tool_key=None, accept='', 
         }
         faq_schema_json = json.dumps(faq_schema, ensure_ascii=False).replace('<', r'\u003c')
     faq_script = f'<script type="application/ld+json">{faq_schema_json}</script>' if faq_schema_json else ''
+    breadcrumb_items = [('Home', f'{SITE_BASE}/')]
+    if tool_key:
+        tool_item = next(item for item in TOOLS if item[0] == tool_key)
+        category_slug, category_name = CATEGORIES[tool_item[2]][:2]
+        breadcrumb_items.extend([
+            ('All tools', f'{SITE_BASE}/tools/'),
+            (category_name, f'{SITE_BASE}/tools/{category_slug}/'),
+            (title, canonical),
+        ])
+    elif path == 'tools/index.html':
+        breadcrumb_items.append(('All tools', canonical))
+    elif path.startswith('tools/'):
+        category_slug = Path(path).parent.name
+        category_info = next((item for item in CATEGORIES.values() if item[0] == category_slug), None)
+        if category_info:
+            breadcrumb_items.extend([
+                ('All tools', f'{SITE_BASE}/tools/'),
+                (category_info[1], canonical),
+            ])
+    else:
+        breadcrumb_items = []
+    breadcrumb_script = ''
+    if breadcrumb_items:
+        breadcrumb_schema = {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': position, 'name': name, 'item': url}
+                for position, (name, url) in enumerate(breadcrumb_items, 1)
+            ],
+        }
+        breadcrumb_json = json.dumps(breadcrumb_schema, ensure_ascii=False).replace('<', r'\u003c')
+        breadcrumb_script = f'<script type="application/ld+json">{breadcrumb_json}</script>'
     html = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f0e8"><meta name="description" content="{escape(search_description)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{escape(canonical)}"><meta property="og:type" content="website"><meta property="og:site_name" content="HandyKit"><meta property="og:title" content="{escape(full_title)}"><meta property="og:description" content="{escape(search_description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:image" content="{SOCIAL_IMAGE}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HandyKit everyday file tools: a PDF, photo and simple browser tools"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(full_title)}"><meta name="twitter:description" content="{escape(search_description)}"><meta name="twitter:image" content="{SOCIAL_IMAGE}"><meta name="twitter:image:alt" content="HandyKit everyday file tools: a PDF, photo and simple browser tools"><title>{escape(full_title)}</title><link rel="stylesheet" href="{rootlink}assets/css/site.css"><script type="application/ld+json">{schema_json}</script>{faq_script}<script type="module" src="{script}"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f0e8"><link rel="icon" href="{rootlink}favicon.svg" type="image/svg+xml" sizes="any"><meta name="description" content="{escape(search_description)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{escape(canonical)}"><meta property="og:type" content="website"><meta property="og:site_name" content="HandyKit"><meta property="og:title" content="{escape(full_title)}"><meta property="og:description" content="{escape(search_description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:image" content="{SOCIAL_IMAGE}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HandyKit everyday file tools: a PDF, photo and simple browser tools"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(full_title)}"><meta name="twitter:description" content="{escape(search_description)}"><meta name="twitter:image" content="{SOCIAL_IMAGE}"><meta name="twitter:image:alt" content="HandyKit everyday file tools: a PDF, photo and simple browser tools"><title>{escape(full_title)}</title><link rel="stylesheet" href="{rootlink}assets/css/site.css"><script type="application/ld+json">{schema_json}</script>{faq_script}{breadcrumb_script}<script type="module" src="{script}"></script></head>
 <body{data}>{site_header(depth)}<main>{body}</main>{footer(depth)}</body></html>'''
     file = ROOT / path
     file.parent.mkdir(parents=True, exist_ok=True)
